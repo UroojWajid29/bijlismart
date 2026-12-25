@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validAppliance(d) {
+      return d.keys().hasOnly(['name','category','watts','quantity','hours','loadFactor'])
+        && d.keys().hasAll(['name','category','watts','quantity','hours','loadFactor'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.category is string
+        && d.watts is number && d.watts >= 1 && d.watts <= 20000
+        && d.quantity is int && d.quantity >= 1 && d.quantity <= 100
+        && d.hours is number && d.hours >= 0 && d.hours <= 24
+        && d.loadFactor is number && d.loadFactor >= 0.05 && d.loadFactor <= 1;
+    }
+    match /users/{uid}/appliances/{id} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid) && validAppliance(request.resource.data);
+    }
+    match /users/{uid}/readings/{id} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid) && request.resource.data.value is number
+        && request.resource.data.value >= 0;
+    }
+    match /users/{uid}/bills/{id} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid) && request.resource.data.total is number
+        && request.resource.data.units is number;
+    }
+    match /users/{uid}/meta/settings {
+      allow read, write: if own(uid);
+    }
+  }
+}
