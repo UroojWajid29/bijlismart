@@ -6,19 +6,19 @@ The application provides appliance management, electricity usage tracking, bill 
 
 ## Features
 
-- User Registration and Login
-- Password Recovery
-- Appliance Management
-- Electricity Consumption Tracking
-- Interactive Dashboard
-- Electricity Usage Analytics
-- Electricity Bill Management
-- Local Notifications
+- Sign up, login, password reset (Firebase Authentication)
+- Add appliances and see estimated monthly units
+- Editable tariff slabs, charges and taxes
+- Meter readings, bill calculator and bill history
+- Dashboard with budget ring, alerts and savings tips
+- Analytics charts and a savings simulator
+- Budget notifications and a daily reminder
+- Offline access with cloud sync (Cloud Firestore)
 
 ## Technology Stack
 
 | Technology | Purpose |
-|---|---|
+
 | Flutter | Mobile Application Development |
 | Dart | Programming Language |
 | Riverpod | State Management |
